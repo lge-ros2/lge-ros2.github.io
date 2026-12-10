@@ -94,6 +94,7 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   font-size: clamp(36px, 5vw, 56px);
   line-height: 1.05;
   letter-spacing: -0.02em;
+  max-width: 545px;
 }
 .hero__lead { margin: 0; font-size: 18px; line-height: 1.6; color: var(--night-ink); max-width: 520px; }
 .hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
