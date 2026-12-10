@@ -15,13 +15,21 @@ description: "LGE-ROS2 open-source ROS 2 projects: CLOiSim Unity 6 multi-robot s
 **[CLOiSim](cloisim/)** — A high-performance, multi-robot simulator built on Unity 6. It parses SDFormat (SDF) files to automatically construct 3D environments and robots, and supports LiDAR, camera, depth camera, IMU, and GPS sensors. NVIDIA PhysX 5 is the default physics engine on the `develop` branch (coming in the next release).
 - Repository: [lge-ros2/cloisim](https://github.com/lge-ros2/cloisim) ([releases](https://github.com/lge-ros2/cloisim/releases))
 
-**[cloisim_ros](cloisim_ros/)** — A device package that connects the CLOiSim simulator with ROS 2. It supports camera, LiDAR, IMU, GPS, and contact/range sensors, along with multi-robot/single-robot modes and Docker execution.
+**[cloisim_ros](cloisim_ros/)** — A device package that connects the CLOiSim simulator with ROS 2. It supports camera, LiDAR, IMU, GPS, and contact/range sensors, along with multi-robot/single-robot modes and Docker execution. A companion [RViz plugin](cloisim_ros/#rviz-plugin) provides a joint jog control panel.
 - Repository: [lge-ros2/cloisim_ros](https://github.com/lge-ros2/cloisim_ros)
 
-**unity-physics-backends** — Native physics backends for Unity's GameObject physics (Physics Backend Plugin API, Unity 6.6+). Provides the NVIDIA PhysX 5.6.1 backend used by CLOiSim.
+**cloi_common_interfaces** — ROS 2 message and service definitions used by cloisim_ros: `perception_msgs` (ground truth) and `elevator_system_msgs` (elevator system). It is a submodule of cloisim_ros, and `cloisim_ros_ground_truth` and `cloisim_ros_elevator_system` depend on it.
+- Repository: [lge-ros2/cloi_common_interfaces](https://github.com/lge-ros2/cloi_common_interfaces)
+
+#### Unity packages for robotics
+
+**[sdformat-sharp](sdformat-sharp/)** — A pure C# port of libsdformat (SDF parser and DOM), provided as a Unity package. CLOiSim uses it to parse SDF files.
+- Repository: [lge-ros2/sdformat-sharp](https://github.com/lge-ros2/sdformat-sharp)
+
+**[unity-physics-backends](unity-physics-backends/)** — Native physics backends for Unity's GameObject physics (Physics Backend Plugin API, Unity 6.6+). Provides the NVIDIA PhysX 5.6.1 backend used by CLOiSim.
 - Repository: [lge-ros2/unity-physics-backends](https://github.com/lge-ros2/unity-physics-backends)
 
-**unity-vhacd** — Convex decomposition for Unity with V-HACD 4.1, packaged as a UPM package. CLOiSim uses it to build collision hulls of dynamic models.
+**[unity-vhacd](unity-vhacd/)** — Convex decomposition for Unity with V-HACD 4.1, packaged as a UPM package. CLOiSim uses it to build collision hulls of dynamic models.
 - Repository: [lge-ros2/unity-vhacd](https://github.com/lge-ros2/unity-vhacd)
 
 #### Networking
@@ -34,11 +42,9 @@ description: "LGE-ROS2 open-source ROS 2 projects: CLOiSim Unity 6 multi-robot s
 | Repository | Description |
 | --- | --- |
 | [sample_resources](https://github.com/lge-ros2/sample_resources) | Sample SDF world/model files |
-| [sdformat-sharp](https://github.com/lge-ros2/sdformat-sharp) | A C# implementation of SDFormat (Unity package) |
-| [navigation2](https://github.com/lge-ros2/navigation2) | ROS 2 Navigation Framework and System |
+| [navigation2](https://github.com/lge-ros2/navigation2) | ROS 2 Navigation Framework and System (fork) |
 | [ros2_robot_data_collector](https://github.com/lge-ros2/ros2_robot_data_collector) | A node that subscribes to robot topics and records synchronized observation data |
-| [rslidar_sdk](https://github.com/lge-ros2/rslidar_sdk) | RoboSense LiDAR SDK (ROS/ROS 2) |
-| [cloi_common_interfaces](https://github.com/lge-ros2/cloi_common_interfaces) | Common interface (.msg/.srv) definitions |
+| [rslidar_sdk](https://github.com/lge-ros2/rslidar_sdk) | RoboSense LiDAR SDK (ROS/ROS 2) (fork) |
 
 See the [GitHub organization page](https://github.com/lge-ros2?tab=repositories) for more repositories.
 

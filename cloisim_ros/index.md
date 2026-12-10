@@ -47,4 +47,23 @@ docker run -it --rm --net=host -e ROS_DOMAIN_ID=$ROS_DOMAIN_ID cloisim_ros
 
 See the [cloisim_ros README](https://github.com/lge-ros2/cloisim_ros#readme) for more details.
 
+### RViz plugin
+
+[cloisim_rviz_plugin](https://github.com/lge-ros2/cloisim_rviz_plugin) is a ROS 2 RViz plugin package for CLOiSim operator panels. It currently provides one panel, `cloisim_rviz_plugin::JogControlPanel`, a Qt5 joint command panel.
+
+- Reads joint limits from `/robot_description` and current positions from `/joint_states`
+- Sets target joint values with numeric fields or sliders and publishes one-shot `control_msgs/msg/JointJog` commands to `/joint_command`
+- Can generate a simple time-based move sequence from the current state to the target state
+- Shows an Interactive Marker drag handle per joint in the 3D viewport (ring for revolute/continuous, arrow for prismatic); add an `InteractiveMarkers` display with update topic `/jog_control_markers/update`
+
+```bash
+# In a ROS 2 workspace that contains the package
+source /opt/ros/$ROS_DISTRO/setup.bash
+colcon build --packages-select cloisim_rviz_plugin
+source install/setup.bash
+rviz2   # Panels menu -> add JogControlPanel from cloisim_rviz_plugin
+```
+
+- Repository: [lge-ros2/cloisim_rviz_plugin](https://github.com/lge-ros2/cloisim_rviz_plugin)
+
 [← Back to home](../)

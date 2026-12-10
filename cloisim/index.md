@@ -15,10 +15,10 @@ A high-performance, multi-robot simulator built on Unity 6. It parses [SDFormat 
 
 ### Key Features
 
-- SDF parsing with [sdformat-sharp](https://github.com/lge-ros2/sdformat-sharp) and automatic mapping of SDF elements to Unity Visual/Collision/Physics (ArticulationBody) components
+- SDF parsing with [sdformat-sharp](../sdformat-sharp/) ([repo](https://github.com/lge-ros2/sdformat-sharp)) and automatic mapping of SDF elements to Unity Visual/Collision/Physics (ArticulationBody) components
 - Sensor support: 2D/3D LiDAR (Unified Ray Tracing, including pattern-based Livox), color/multi/segmentation camera, depth camera (Depth, RealSense IR, VCSEL; rasterization), IMU, GPS, sonar, IR, contact
-- Physics: NVIDIA PhysX 5 as the default engine through [unity-physics-backends](https://github.com/lge-ros2/unity-physics-backends) (PhysX 5.6.1), with Unity's built-in PhysX 4 selectable and the Temporal Gauss Seidel (TGS) solver. *On the `develop` branch; coming in the next release after 5.4.4.*
-- Collision hulls: convex decomposition with [V-HACD 4.1](https://github.com/lge-ros2/unity-vhacd) and a disk cache. *On the `develop` branch; coming in the next release after 5.4.4.*
+- Physics: NVIDIA PhysX 5 as the default engine through [unity-physics-backends](../unity-physics-backends/) ([repo](https://github.com/lge-ros2/unity-physics-backends)) (PhysX 5.6.1), with Unity's built-in PhysX 4 selectable and the Temporal Gauss Seidel (TGS) solver. *On the `develop` branch; coming in the next release after 5.4.4.*
+- Collision hulls: convex decomposition with V-HACD 4.1 via [unity-vhacd](../unity-vhacd/) ([repo](https://github.com/lge-ros2/unity-vhacd)) and a disk cache. *On the `develop` branch; coming in the next release after 5.4.4.*
 - Plugin architecture (LaserPlugin, CameraPlugin, MicomPlugin, etc.)
 - World elements such as actors, lights, heightmaps, and roads
 - WebSocket control interface (port 8080 by default)
