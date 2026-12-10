@@ -62,14 +62,12 @@ a:hover { color: var(--accent-hover); text-decoration: underline; }
   font-size: 20px;
 }
 .brand:hover { color: var(--ink); text-decoration: none; }
-.brand__mark {
-  width: 28px;
-  height: 28px;
+.brand__logo {
+  display: block;
+  width: 32px;
+  height: 32px;
   border-radius: 8px;
-  background: var(--accent);
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
+  border: 1px solid var(--line);
 }
 .site-nav { display: flex; flex-wrap: wrap; gap: 4px 28px; font-size: 15px; font-weight: 500; }
 .site-nav a { color: var(--ink-2); }
