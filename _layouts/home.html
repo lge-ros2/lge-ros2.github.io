@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="{{ site.lang | default: 'en' }}">
+<head>
+{% include head.html %}
+</head>
+<body>
+{% include header.html %}
+{% assign home = site.data.home %}
+<main>
+  <section class="hero">
+    <div class="container hero__inner">
+      <div class="hero__copy">
+        <p class="eyebrow eyebrow--on-dark">{{ home.eyebrow }}</p>
+        <h1 class="hero__title">{{ home.headline }}</h1>
+        <p class="hero__lead">{{ home.lead }}</p>
+        <div class="hero__actions">
+          <a class="button button--primary" href="{{ home.release_url }}">Download CLOiSim {{ home.release }}</a>
+          <a class="button button--ghost" href="{{ home.repo_url }}">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 19c-4.3 1.4-4.3-2.5-6-3m12 5v-3.5c0-1 .1-1.4-.5-2 2.8-.3 5.5-1.4 5.5-6a4.6 4.6 0 0 0-1.3-3.2 4.2 4.2 0 0 0-.1-3.2s-1.1-.3-3.5 1.3a12.3 12.3 0 0 0-6.2 0C6.5 2.8 5.4 3.1 5.4 3.1a4.2 4.2 0 0 0-.1 3.2A4.6 4.6 0 0 0 4 9.5c0 4.6 2.7 5.7 5.5 6-.6.6-.6 1.2-.5 2V21"></path></svg>
+            View on GitHub
+          </a>
+        </div>
+        <ul class="chips" aria-label="Built with">
+          {% for chip in home.chips %}<li>{{ chip }}</li>{% endfor %}
+        </ul>
+      </div>
+      <div class="hero__media">
+        {% if home.hero_image %}
+        <img class="hero__image" src="{{ home.hero_image | relative_url }}" alt="{{ home.hero_image_alt }}">
+        {% else %}
+        <div class="terminal" role="img" aria-label="Quick start: run CLOiSim, then launch cloisim_ros">
+          <div class="terminal__bar" aria-hidden="true"><span></span><span></span><span></span></div>
+<pre class="terminal__body" aria-hidden="true"><span class="t-c"># Run the simulator with a sample world</span>
+<span class="t-p">$</span> export CLOISIM_WORLD_PATH=sample_resources/worlds
+<span class="t-p">$</span> ./run.sh cloisim.world
+
+<span class="t-c"># Bring the robots into ROS 2</span>
+<span class="t-p">$</span> ros2 launch cloisim_ros_bringup bringup_launch.py</pre>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </section>
+
+  <section id="projects" class="container section">
+    <div class="section__head">
+      <h2 class="section__title">Projects</h2>
+      <p class="section__lead">A simulator, its ROS 2 bridge, and the Unity packages that power it. Every project is open source on GitHub.</p>
+    </div>
+
+    {% for group in site.data.projects.groups %}
+    <div class="group">
+      <h3 class="eyebrow">{{ group.name }}</h3>
+      <div class="cards">
+        {% for item in group.items %}
+        <article class="card{% if item.muted %} card--muted{% endif %}">
+          <h4 class="card__title">{% if item.page %}<a href="{{ item.page | relative_url }}">{{ item.name }}</a>{% else %}{{ item.name }}{% endif %}</h4>
+          <p class="card__text">{{ item.summary }}</p>
+          {% if item.meta %}<p class="card__meta">{{ item.meta }}</p>{% endif %}
+          <div class="card__links">
+            {% if item.page %}
+            <a href="{{ item.page | relative_url }}">Read more →</a>
+            <a class="link-muted" href="https://github.com/{{ item.repo }}">GitHub</a>
+            {% else %}
+            <a href="https://github.com/{{ item.repo }}">GitHub →</a>
+            {% endif %}
+          </div>
+        </article>
+        {% endfor %}
+      </div>
+    </div>
+    {% endfor %}
+  </section>
+
+  <section class="container section section--tight">
+    <h2 class="section__subtitle">Other repositories</h2>
+    <ul class="repo-list">
+      {% for repo in site.data.projects.others %}
+      <li class="repo-list__row">
+        <a class="repo-list__name" href="https://github.com/{{ repo.repo }}">{{ repo.name }}{% if repo.fork %} <span class="repo-list__fork">(fork)</span>{% endif %}</a>
+        <span class="repo-list__desc">{{ repo.description }}</span>
+      </li>
+      {% endfor %}
+    </ul>
+    <p class="section__note">More repositories are on the <a href="https://github.com/lge-ros2?tab=repositories">GitHub organization page</a>.</p>
+  </section>
+</main>
+{% include footer.html %}
+</body>
+</html>

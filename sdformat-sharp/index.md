@@ -4,7 +4,7 @@ title: sdformat-sharp - SDFormat (SDF) Parser for C# and Unity
 description: "SDFormat-Sharp: pure C# port of libsdformat for parsing SDF robot and world files in Unity and .NET. No native dependencies. Used by CLOiSim."
 ---
 
-## sdformat-sharp
+# sdformat-sharp
 
 A pure C# port of [libsdformat](https://github.com/gazebosim/sdformat), the SDF (Simulation Description Format) parser and DOM library used by [Gazebo](https://gazebosim.org). It lets Unity and .NET projects load, inspect, modify, and build SDF robot and world descriptions without native dependencies.
 
@@ -13,7 +13,7 @@ A pure C# port of [libsdformat](https://github.com/gazebosim/sdformat), the SDF 
 - Current version: 16.0.1 (package `com.lge-ros2.sdformat`, SDF 1.12 DOM)
 - License: Apache-2.0
 
-### Key Features
+## Key Features
 
 - Full SDF DOM: `Root`, `World`, `Model`, `Link`, `Joint`, `Visual`, `Collision`, `Sensor`, `Light`, `Frame`, `Actor`, and more
 - Geometry types: `Box`, `Sphere`, `Cylinder`, `Capsule`, `Cone`, `Ellipsoid`, `Plane`, `Mesh`, `Heightmap`, `Polyline`
@@ -24,7 +24,7 @@ A pure C# port of [libsdformat](https://github.com/gazebosim/sdformat), the SDF 
 - Structured errors (`SdfError`) with error code, message, file path, and line number
 - Unity 2022.3 or newer; the repository also builds with .NET 8.0
 
-### Install
+## Install
 
 Add to `Packages/manifest.json`:
 
@@ -34,7 +34,7 @@ Add to `Packages/manifest.json`:
 
 The package includes two samples, `Parse World` and `Build Model`.
 
-### Usage
+## Usage
 
 ```csharp
 using SDFormat;
@@ -57,7 +57,7 @@ for (int i = 0; i < root.WorldCount; i++)
 
 A standalone model can be loaded with `root.LoadSdfString(...)` and read through `root.StandaloneModel`.
 
-### Use in CLOiSim
+## Use in CLOiSim
 
 [CLOiSim](../cloisim/) uses this package as its SDF parser: world and model files are parsed into this DOM and then converted into Unity components (visuals, colliders, joints, sensors, plugins). Colliders of dynamic models are decomposed with [unity-vhacd](../unity-vhacd/) and simulated on the [PhysX 5 backend](../unity-physics-backends/) (both on the `develop` branch, coming in the next release after 5.4.4).
 

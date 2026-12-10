@@ -4,7 +4,7 @@ title: CLOiSim - Unity 6 Multi-Robot Simulator for ROS 2
 description: "CLOiSim: Unity 6 multi-robot simulator for ROS 2 with NVIDIA PhysX 5, SDFormat/SDF worlds, LiDAR, camera, depth, IMU, GPS sensors."
 ---
 
-## CLOiSim
+# CLOiSim
 
 A high-performance, multi-robot simulator built on Unity 6. It parses [SDFormat (SDF)](http://sdformat.org/) files to automatically construct 3D environments and robots, and integrates with ROS 2 for simulation-based robot development.
 
@@ -13,7 +13,7 @@ A high-performance, multi-robot simulator built on Unity 6. It parses [SDFormat 
 - ROS 2 integration package: [lge-ros2/cloisim_ros](https://github.com/lge-ros2/cloisim_ros)
 - Supported ROS 2 distributions: Humble, Jazzy (via cloisim_ros)
 
-### Key Features
+## Key Features
 
 - SDF parsing with [sdformat-sharp](../sdformat-sharp/) ([repo](https://github.com/lge-ros2/sdformat-sharp)) and automatic mapping of SDF elements to Unity Visual/Collision/Physics (ArticulationBody) components
 - Sensor support: 2D/3D LiDAR (Unified Ray Tracing, including pattern-based Livox), color/multi/segmentation camera, depth camera (Depth, RealSense IR, VCSEL; rasterization), IMU, GPS, sonar, IR, contact
@@ -24,13 +24,13 @@ A high-performance, multi-robot simulator built on Unity 6. It parses [SDFormat 
 - WebSocket control interface (port 8080 by default)
 - Headless mode on Linux
 
-### Requirements
+## Requirements
 
 - Ubuntu 24.04 LTS (required on Linux from 5.4.0) or Windows 10+
 - Vulkan-capable GPU (NVIDIA RTX 20-series recommended)
 - Building from source: Unity 6.6 editor (6000.6.12f1 on `develop`, 6000.6.5f1 for the 5.4.4 release)
 
-### Getting Started
+## Getting Started
 
 Download a release binary or build from source.
 
@@ -49,7 +49,7 @@ export CLOISIM_WORLD_PATH=/path/to/sample_resources/worlds
 
 See the [CLOiSim README](https://github.com/lge-ros2/cloisim#readme) and the [Build Guide](https://github.com/lge-ros2/cloisim/wiki/Build-Guide) for detailed installation and usage instructions.
 
-### ROS 2 Integration
+## ROS 2 Integration
 
 CLOiSim integrates with ROS 2 through the [cloisim_ros](https://github.com/lge-ros2/cloisim_ros) package.
 

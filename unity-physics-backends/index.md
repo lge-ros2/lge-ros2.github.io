@@ -4,7 +4,7 @@ title: unity-physics-backends - NVIDIA PhysX 5 Physics Backend for Unity 6
 description: "PhysX 5 physics backend for Unity 6.6: replaces the built-in PhysX 4 under Rigidbody, ArticulationBody and Collider. UPM package for Linux and Windows."
 ---
 
-## unity-physics-backends
+# unity-physics-backends
 
 Native physics backends for Unity's GameObject physics, built on the Physics Backend Plugin API (`IUnityPhysicsBackendSystem`, Unity 6.6+). `Rigidbody`, `ArticulationBody`, and `Collider` stay as they are; only the engine underneath changes. The included `PhysX 5` backend replaces Unity's built-in PhysX 4 with NVIDIA PhysX 5.6.1.
 
@@ -13,7 +13,7 @@ Native physics backends for Unity's GameObject physics, built on the Physics Bac
 - Current version: 0.3.0 (package `com.lge-ros2.physics-backend.physx5`)
 - License: MIT
 
-### Key Features
+## Key Features
 
 - PhysX 5.6.1 (CPU) behind the standard Unity physics API: rigid bodies, colliders (primitives, convex/triangle meshes, heightfields), joints, articulations with drives, scene queries, and collision/trigger events
 - Unity 6000.6.3f1 or newer; Linux and Windows x86_64, editor and Standalone player
@@ -23,7 +23,7 @@ Native physics backends for Unity's GameObject physics, built on the Physics Bac
 - Side channel (`PhysX5Native`) for PhysX features the Unity physics API does not forward: `FindObject`, `ShareCollisionGroup`, and solver residual queries
 - Diagnostics through environment variables such as `PHYSX5_BACKEND_TRACE=1` and `PHYSX_BACKEND_THREADS`
 
-### Install
+## Install
 
 Add to `Packages/manifest.json`:
 
@@ -35,7 +35,7 @@ On first load the editor installer copies the native libraries into `Assets/Plug
 
 A batch build on a fresh clone has no editor start before it, so run `-executeMethod Lge.PhysicsBackend.PhysX5.Editor.NativePluginInstaller.Reinstall` first.
 
-### Usage
+## Usage
 
 1. Select the backend with `Tools/Physics Backend/PhysX 5`, or in `Project Settings > Physics > GameObject SDK`.
 2. Restart the editor; the backend is selected at startup.
@@ -52,11 +52,11 @@ if (!PhysicsBackendInfo.IsActive) {
 
 To switch back to Unity's PhysX 4, choose `Tools/Physics Backend/PhysX 4 (Built-in)` and restart.
 
-### Use in CLOiSim
+## Use in CLOiSim
 
 [CLOiSim](../cloisim/) uses PhysX 5 through this package as its default physics engine, with Unity's built-in PhysX 4 still selectable. CLOiSim uses `PhysX5Native.ShareCollisionGroup` to keep separate articulation islands of one model from colliding with each other. This is on the `develop` branch and comes in the next release after 5.4.4. Convex collision hulls for CLOiSim's dynamic models come from [unity-vhacd](../unity-vhacd/), and SDF worlds are parsed by [sdformat-sharp](../sdformat-sharp/).
 
-### Limitations
+## Limitations
 
 - Unity does not forward `Physics.IgnoreCollision` pairs to custom backends. Links of one articulation never collide with each other, and `PhysX5Native.ShareCollisionGroup` extends that to another articulation; `IgnoreCollision` between other colliders has no effect. The layer collision matrix works.
 - Wheel-type joints (1-DOF `SphericalJoint`) report continuous positions that accumulate past ±π instead of wrapping.

@@ -1,0 +1,56 @@
+groups:
+  - name: Simulation
+    items:
+      - name: CLOiSim
+        page: /cloisim/
+        repo: lge-ros2/cloisim
+        summary: "Multi-robot simulator on Unity 6. Parses SDF worlds and models, simulates LiDAR, camera, depth, IMU and GPS sensors, and runs PhysX 5 by default on develop."
+      - name: cloisim_ros
+        page: /cloisim_ros/
+        repo: lge-ros2/cloisim_ros
+        summary: "Connects CLOiSim to ROS 2 Humble and Jazzy: sensor topics, multi-robot and single-robot modes, Docker, plus an RViz joint jog control panel."
+      - name: cloi_common_interfaces
+        repo: lge-ros2/cloi_common_interfaces
+        muted: true
+        summary: "ROS 2 messages and services used by cloisim_ros: perception_msgs for ground truth and elevator_system_msgs for the elevator system."
+
+  - name: Unity packages for robotics
+    items:
+      - name: sdformat-sharp
+        page: /sdformat-sharp/
+        repo: lge-ros2/sdformat-sharp
+        meta: "C# · Apache-2.0"
+        summary: "A pure C# port of libsdformat, the SDF parser and DOM, shipped as a Unity package. CLOiSim parses every world with it."
+      - name: unity-physics-backends
+        page: /unity-physics-backends/
+        repo: lge-ros2/unity-physics-backends
+        meta: "Unity 6.6+ · PhysX 5.6.1"
+        summary: "Native backends for Unity's GameObject physics through the Physics Backend Plugin API. Ships the NVIDIA PhysX 5.6.1 backend CLOiSim uses."
+      - name: unity-vhacd
+        page: /unity-vhacd/
+        repo: lge-ros2/unity-vhacd
+        meta: "UPM · V-HACD 4.1"
+        summary: "Convex decomposition for Unity with V-HACD 4.1, packaged for UPM. CLOiSim builds collision hulls for dynamic models with it."
+
+  - name: Networking
+    items:
+      - name: cloud_bridge
+        page: /cloud_bridge/
+        repo: lge-ros2/cloud_bridge
+        summary: "A ZMQ bridge that relays ROS 2 topics, messages and TF between networks: DDS (LAN) → WAN → DDS (LAN)."
+
+others:
+  - name: sample_resources
+    repo: lge-ros2/sample_resources
+    description: "Sample SDF world and model files"
+  - name: navigation2
+    repo: lge-ros2/navigation2
+    fork: true
+    description: "ROS 2 Navigation Framework and System"
+  - name: ros2_robot_data_collector
+    repo: lge-ros2/ros2_robot_data_collector
+    description: "Subscribes to robot topics and records synchronized observation data"
+  - name: rslidar_sdk
+    repo: lge-ros2/rslidar_sdk
+    fork: true
+    description: "RoboSense LiDAR SDK for ROS and ROS 2"

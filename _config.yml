@@ -1,4 +1,3 @@
-theme: jekyll-theme-slate
 title: LGE-ROS2
 description: "Open-source ROS 2 robotics projects from LG Electronics: CLOiSim, a Unity 6 multi-robot simulator with NVIDIA PhysX 5, cloisim_ros, and cloud_bridge."
 url: https://lge-ros2.github.io
@@ -6,3 +5,5 @@ lang: en
 plugins:
   - jekyll-seo-tag
   - jekyll-sitemap
+exclude:
+  - README.md

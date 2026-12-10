@@ -4,7 +4,7 @@ title: unity-vhacd - V-HACD 4.1 Convex Decomposition for Unity
 description: "V-HACD 4.1 convex decomposition for Unity 6 as a UPM package: thread-safe API, convex mesh colliders, on-disk cache. Linux and Windows x86_64."
 ---
 
-## unity-vhacd
+# unity-vhacd
 
 Approximate convex decomposition for Unity with [V-HACD 4.1](https://github.com/kmammou/v-hacd), packaged as a UPM package. It splits a concave triangle mesh into convex hulls that can be used as convex mesh colliders for collision of dynamic bodies.
 
@@ -13,7 +13,7 @@ Approximate convex decomposition for Unity with [V-HACD 4.1](https://github.com/
 - Current version: 0.1.2 (package `com.lge-ros2.vhacd`)
 - License: MIT (V-HACD is BSD-3-Clause)
 
-### Key Features
+## Key Features
 
 - V-HACD 4.1 wrapped by a small C library (`lge_vhacd`) with a flat C ABI, called from C# through P/Invoke
 - Does not touch `UnityEngine.Mesh`, so it can run on any thread
@@ -23,7 +23,7 @@ Approximate convex decomposition for Unity with [V-HACD 4.1](https://github.com/
 - Linux and Windows x86_64, editor and Standalone player, Unity 6000.6 or newer
 - The library is named `lge_vhacd` so it can coexist with `com.unity.robotics.vhacd` during a migration
 
-### Install
+## Install
 
 Add to `Packages/manifest.json`:
 
@@ -33,7 +33,7 @@ Add to `Packages/manifest.json`:
 
 The prebuilt libraries are not committed to `main`. A `v*` tag makes CI build them and add them to a commit tagged `upm/v*`, which is what the URL above points to.
 
-### Usage
+## Usage
 
 ```csharp
 using Lge.Vhacd;
@@ -54,7 +54,7 @@ if (!cache.TryLoad(key, out hulls)) {
 
 Different decompositions can run in parallel. With `asyncACD` on, V-HACD starts 8 worker threads per call, so more than a few parallel calls oversubscribe the CPU.
 
-### Use in CLOiSim
+## Use in CLOiSim
 
 [CLOiSim](../cloisim/) builds the convex collision hulls of dynamic models with this package and keeps the decompositions in a disk cache. Behavior is tuned through environment variables: `CLOISIM_VHACD_JOBS` (concurrent decompositions), `CLOISIM_VHACD_RESOLUTION` (default `100000`), `CLOISIM_VHACD_MAX_HULLS` (default `32`), `CLOISIM_VHACD_CACHE` (set `0` to disable the cache), and `CLOISIM_VHACD_CACHE_DIR`. This is on the `develop` branch and comes in the next release after 5.4.4. The resulting colliders run on the [PhysX 5 backend](../unity-physics-backends/), and the models come from SDF files parsed by [sdformat-sharp](../sdformat-sharp/).
 

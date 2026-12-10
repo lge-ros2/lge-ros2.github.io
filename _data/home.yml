@@ -1,0 +1,15 @@
+eyebrow: "Open-source ROS 2 robotics · LG Electronics"
+headline: "Multi-robot simulation for ROS 2, built on Unity 6."
+lead: "CLOiSim builds worlds and robots straight from SDFormat files, simulates LiDAR, cameras, depth, IMU and GPS, and runs NVIDIA PhysX 5 as its default physics engine on the develop branch."
+release: "5.4.4"
+release_url: "https://github.com/lge-ros2/cloisim/releases/latest"
+repo_url: "https://github.com/lge-ros2/cloisim"
+chips:
+  - "Unity 6"
+  - "ROS 2 Humble · Jazzy"
+  - "NVIDIA PhysX 5"
+  - "SDFormat"
+# Optional: set to an image path (for example /assets/img/cloisim.png) to show
+# a screenshot in the hero instead of the quick-start terminal card.
+hero_image:
+hero_image_alt: "CLOiSim simulating several robots in one world"
