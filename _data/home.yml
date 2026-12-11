@@ -11,5 +11,5 @@ chips:
   - "SDFormat"
 # Optional: set to an image path (for example /assets/img/cloisim.png) to show
 # a screenshot in the hero instead of the quick-start terminal card.
-hero_image:
-hero_image_alt: "CLOiSim simulating several robots in one world"
+hero_image: /assets/img/cloisim-home.jpg
+hero_image_alt: "CLOiSim simulating several humanoid robots, a wheeled robot and a robot vacuum in an apartment scene"
